@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cara o Sello</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                160deg,
+                #111827,
+                #1e293b,
+                #0f172a
+            );
+
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+        }
+
+        /* TÍTULO */
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+
+            color: #facc15;
+
+            text-shadow:
+                0 0 15px rgba(250, 204, 21, 0.35);
+        }
+
+        .subtitulo {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin-bottom: 22px;
+        }
+
+        /* SELECTOR DE MONEDAS */
+
+        .selector {
+            margin-bottom: 10px;
+        }
+
+        .selector p {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .opciones {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .opcion {
+            width: 80px;
+            padding: 11px 5px;
+
+            margin: 0;
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid #475569;
+
+            color: white;
+
+            font-size: 16px;
+
+            box-shadow: none;
+        }
+
+        .opcion.seleccionada {
+            background: #facc15;
+            color: #422006;
+
+            border-color: #facc15;
+        }
+
+        /* MONEDAS */
+
+        .coins-container {
+            min-height: 220px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 18px;
+
+            perspective: 1000px;
+
+            flex-wrap: wrap;
+        }
+
+        .coin {
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle at 35% 30%,
+                #fff4a3,
+                #facc15 45%,
+                #ca8a04 75%,
+                #854d0e
+            );
+
+            border: 8px solid #eab308;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.5),
+                inset 0 0 15px rgba(255, 255, 255, 0.4);
+
+            transition: transform 0.2s;
+        }
+
+        .coin-text {
+            font-size: 25px;
+            font-weight: bold;
+
+            color: #713f12;
+
+            text-shadow:
+                1px 1px 0 #fde68a;
+        }
+
+        /* CUANDO HAY 2 O 3 MONEDAS */
+
+        .coins-container.multiples .coin {
+            width: 120px;
+            height: 120px;
+        }
+
+        .coins-container.multiples .coin-text {
+            font-size: 20px;
+        }
+
+        /* ANIMACIÓN */
+
+        .lanzando {
+            animation: lanzar 1.2s ease-in-out;
+        }
+
+        @keyframes lanzar {
+
+            0% {
+                transform:
+                    translateY(0)
+                    rotateY(0deg);
+            }
+
+            25% {
+                transform:
+                    translateY(-50px)
+                    rotateY(360deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-80px)
+                    rotateY(720deg);
+            }
+
+            75% {
+                transform:
+                    translateY(-40px)
+                    rotateY(1080deg);
+            }
+
+            100% {
+                transform:
+                    translateY(0)
+                    rotateY(1440deg);
+            }
+        }
+
+        /* RESULTADO */
+
+        .resultado {
+            margin-top: 10px;
+
+            min-height: 55px;
+
+            font-size: 25px;
+            font-weight: bold;
+
+            color: #facc15;
+        }
+
+        /* BOTÓN LANZAR */
+
+        .lanzar-btn {
+            width: 100%;
+
+            padding: 17px;
+
+            margin-top: 15px;
+
+            border: none;
+            border-radius: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #facc15,
+                #eab308
+            );
+
+            color: #422006;
+
+            font-size: 20px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 6px 15px rgba(0, 0, 0, 0.35);
+
+            transition:
+                transform 0.15s,
+                box-shadow 0.15s;
+        }
+
+        .lanzar-btn:active {
+            transform: scale(0.96);
+
+            box-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ESTADÍSTICAS */
+
+        .estadisticas {
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .stat {
+            flex: 1;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 15px;
+
+            padding: 15px;
+        }
+
+        .stat-titulo {
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+        .stat-numero {
+            font-size: 26px;
+
+            font-weight: bold;
+        }
+
+        /* BOTÓN REINICIAR */
+
+        .reiniciar {
+            width: 100%;
+
+            margin-top: 15px;
+
+            background: transparent;
+
+            color: #cbd5e1;
+
+            border: 1px solid #475569;
+
+            box-shadow: none;
+
+            font-size: 15px;
+
+            padding: 12px;
+        }
+
+        .reiniciar:active {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* CELULARES PEQUEÑOS */
+
+        @media (max-width: 380px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .coin {
+                width: 125px;
+                height: 125px;
+            }
+
+            .coins-container.multiples .coin {
+                width: 100px;
+                height: 100px;
+            }
+
+            .coin-text {
+                font-size: 21px;
+            }
+
+            .coins-container.multiples .coin-text {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <h1>🪙 Cara o Sello</h1>
+
+        <p class="subtitulo">
+            Lanza las monedas y deja que el azar decida
+        </p>
+
+
+        <!-- SELECTOR DE MONEDAS -->
+
+        <div class="selector">
+
+            <p>¿Cuántas monedas quieres lanzar?</p>
+
+            <div class="opciones">
+
+                <button
+                    class="opcion seleccionada"
+                    id="btn1"
+                    onclick="seleccionarMonedas(1)">
+                    🪙 1
+                </button>
+
+                <button
+                    class="opcion"
+                    id="btn2"
+                    onclick="seleccionarMonedas(2)">
+                    🪙 2
+                </button>
+
+                <button
+                    class="opcion"
+                    id="btn3"
+                    onclick="seleccionarMonedas(3)">
+                    🪙 3
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MONEDAS -->
+
+        <div
+            class="coins-container"
+            id="coinsContainer">
+
+            <div class="coin">
+
+                <div class="coin-text">
+                    🪙
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULTADO -->
+
+        <div
+            class="resultado"
+            id="resultado">
+
+            ¿Cara o sello?
+
+        </div>
+
+
+        <!-- BOTÓN LANZAR -->
+
+        <button
+            class="lanzar-btn"
+            onclick="lanzarMonedas()">
+
+            🪙 LANZAR MONEDA
+
+        </button>
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="estadisticas">
+
+            <div class="stat">
+
+                <div class="stat-titulo">
+                    CARA
+                </div>
+
+                <div
+                    class="stat-numero"
+                    id="caras">
+
+                    0
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-titulo">
+                    SELLO
+                </div>
+
+                <div
+                    class="stat-numero"
+                    id="sellos">
+
+                    0
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- REINICIAR -->
+
+        <button
+            class="reiniciar"
+            onclick="reiniciar()">
+
+            Reiniciar estadísticas
+
+        </button>
+
+    </div>
+
+
+    <script>
+
+        let caras = 0;
+        let sellos = 0;
+
+        let cantidadMonedas = 1;
+
+
+        /* SELECCIONAR CANTIDAD */
+
+        function seleccionarMonedas(cantidad) {
+
+            cantidadMonedas = cantidad;
+
+            const container =
+                document.getElementById("coinsContainer");
+
+            const btn1 =
+                document.getElementById("btn1");
+
+            const btn2 =
+                document.getElementById("btn2");
+
+            const btn3 =
+                document.getElementById("btn3");
+
+
+            /* Quitar selección */
+
+            btn1.classList.remove("seleccionada");
+            btn2.classList.remove("seleccionada");
+            btn3.classList.remove("seleccionada");
+
+
+            /* Seleccionar botón */
+
+            if (cantidad === 1) {
+                btn1.classList.add("seleccionada");
+            }
+
+            if (cantidad === 2) {
+                btn2.classList.add("seleccionada");
+            }
+
+            if (cantidad === 3) {
+                btn3.classList.add("seleccionada");
+            }
+
+
+            /* Limpiar monedas */
+
+            container.innerHTML = "";
+
+
+            /* Agregar clase para monedas múltiples */
+
+            if (cantidad > 1) {
+                container.classList.add("multiples");
+            } else {
+                container.classList.remove("multiples");
+            }
+
+
+            /* Crear las monedas */
+
+            for (let i = 0; i < cantidad; i++) {
+
+                const coin =
+                    document.createElement("div");
+
+                coin.className = "coin";
+
+                coin.innerHTML =
+                    '<div class="coin-text">🪙</div>';
+
+                container.appendChild(coin);
+            }
+
+
+            document.getElementById("resultado").textContent =
+                "¿Cara o sello?";
+        }
+
+
+        /* LANZAR MONEDAS */
+
+        function lanzarMonedas() {
+
+            const monedas =
+                document.querySelectorAll(".coin");
+
+            const resultado =
+                document.getElementById("resultado");
+
+
+            /* Animar todas las monedas */
+
+            monedas.forEach(function(coin) {
+
+                coin.classList.remove("lanzando");
+
+                /* Reiniciar animación */
+
+                void coin.offsetWidth;
+
+                coin.classList.add("lanzando");
+
+            });
+
+
+            resultado.textContent =
+                "Lanzando...";
+
+
+            /* Resultados de cada moneda */
+
+            let resultados = [];
+
+            let cantidadCaras = 0;
+            let cantidadSellos = 0;
+
+
+            for (let i = 0; i < cantidadMonedas; i++) {
+
+                const numero = Math.random();
+
+                if (numero < 0.5) {
+
+                    resultados.push("CARA");
+
+                    cantidadCaras++;
+
+                } else {
+
+                    resultados.push("SELLO");
+
+                    cantidadSellos++;
+
+                }
+
+            }
+
+
+            /* Mostrar resultado cuando termina la animación */
+
+            setTimeout(function() {
+
+                caras += cantidadCaras;
+
+                sellos += cantidadSellos;
+
+
+                /* Actualizar monedas */
+
+                monedas.forEach(function(coin, index) {
+
+                    const texto =
+                        coin.querySelector(".coin-text");
+
+                    texto.textContent =
+                        resultados[index];
+
+                });
+
+
+                /* Mostrar resultado */
+
+                if (cantidadMonedas === 1) {
+
+                    resultado.textContent =
+                        resultados[0] === "CARA"
+                        ? "🟡 ¡CARA!"
+                        : "🟡 ¡SELLO!";
+
+                } else {
+
+                    resultado.textContent =
+                        cantidadCaras +
+                        " CARA" +
+                        (cantidadCaras !== 1 ? "S" : "") +
+                        " • " +
+                        cantidadSellos +
+                        " SELLO" +
+                        (cantidadSellos !== 1 ? "S" : "");
+
+                }
+
+
+                /* Actualizar estadísticas */
+
+                document.getElementById("caras").textContent =
+                    caras;
+
+                document.getElementById("sellos").textContent =
+                    sellos;
+
+            }, 1200);
+
+        }
+
+
+        /* REINICIAR */
+
+        function reiniciar() {
+
+            caras = 0;
+            sellos = 0;
+
+
+            document.getElementById("caras").textContent =
+                "0";
+
+            document.getElementById("sellos").textContent =
+                "0";
+
+
+            document.getElementById("resultado").textContent =
+                "¿Cara o sello?";
+
+
+            /* Volver a mostrar monedas */
+
+            seleccionarMonedas(cantidadMonedas);
+
+        }
+
+    </script>
+
+</body>
+</html>
